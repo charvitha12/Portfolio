@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charvitha Kota · Data & Business Analytics Portfolio</title>
+  <meta name="description" content="Portfolio of Charvitha Kota – Data Analyst & Business Analyst. SQL, Python, Power BI, Tableau, Risk Analytics, ETL, Dashboards." />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --card: #111318;
+      --muted: #a4acb7;
+      --text: #e6e9ee;
+      --brand: #6dd3fb;
+      --brand-2: #a3ffa3;
+      --accent: #ffd166;
+      --ring: rgba(109,211,251,.45);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-lg: 26px;
+      --maxw: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 15% -10%, rgba(109,211,251,.12), transparent 60%),
+                  radial-gradient(1000px 700px at 90% 0%, rgba(163,255,163,.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* header */
+    header { position: sticky; top: 0; backdrop-filter: saturate(1.1) blur(8px); background: rgba(11,12,16,.6); z-index: 40; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .nav { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 14px 20px; gap: 10px; }
+    .logo { font-weight: 800; letter-spacing: .3px; font-size: 18px; }
+    .pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.09); box-shadow: var(--shadow); }
+    .pill a { color: var(--text); }
+    .navlinks { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* hero */
+    .hero { display: grid; gap: 26px; grid-template-columns: 1.3fr .9fr; align-items: center; padding-top: 26px; }
+    .hero .title { font-size: clamp(28px, 4vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -0.5px; }
+    .hero p { color: var(--muted); margin-top: 8px; }
+    .hero .cta { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap:10px; padding: 12px 16px; border-radius: 12px; background: var(--brand); color: #0b0c10; font-weight: 700; border: 0; box-shadow: var(--shadow); }
+    .btn.alt { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.15); }
+    .badge { display: inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-size:12px; color: var(--muted); }
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius-lg); padding: 18px; }
+    .stat { display:flex; justify-content: space-between; font-weight: 700; }
+    .stat small { color: var(--muted); font-weight: 500; }
+
+    /* sections */
+    section { margin-top: 54px; }
+    h2 { font-size: clamp(22px, 2.6vw, 30px); margin: 0 0 8px; }
+    .sub { color: var(--muted); margin-bottom: 18px; }
+
+    /* cards */
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+    .card { grid-column: span 12; background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+
+    /* skills chips */
+    .chips { display:flex; flex-wrap: wrap; gap:10px; }
+    .chip { padding:8px 12px; border-radius: 999px; background: rgba(109,211,251,.12); border:1px solid var(--ring); font-size: 13px; }
+
+    /* project cards */
+    .project { display:grid; grid-template-columns: 1fr; gap:12px; }
+    .project h3 { margin: 0; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .actions { display:flex; gap: 10px; flex-wrap: wrap; }
+
+    /* experience */
+    .role { display:grid; gap:6px; }
+    .role .row { display:flex; justify-content: space-between; gap: 10px; }
+    .role .where { font-weight: 700; }
+    .role .date { color: var(--muted); white-space: nowrap; }
+    ul.clean { margin: 6px 0 0 18px; }
+
+    /* footer */
+    footer { margin-top: 64px; padding: 40px 0 60px; color: var(--muted); text-align:center; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav { grid-template-columns: 1fr; }
+      .hero-card { order: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo">Charvitha Kota</div>
+      <div class="navlinks">
+        <a class="pill" href="#projects">Projects</a>
+        <a class="pill" href="#experience">Experience</a>
+        <a class="pill" href="#skills">Skills</a>
+        <a class="pill" href="#education">Education</a>
+        <a class="pill" href="mailto:charvithakota@gmail.com">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge">Data Analyst · Business Analyst · Risk Analytics</div>
+        <h1 class="title">Turning complex data into clear decisions.</h1>
+        <p>
+          I’m a data professional with 3+ years’ experience building dashboards, automating
+          pipelines, and surfacing insights for risk, operations, and product teams. Comfortable with
+          SQL, Python, Excel VBA, Tableau, and Power BI. I’ve supported payment risk at Amazon,
+          business analytics at JIO, and operational reporting at Tech Mahindra.
+        </p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/charvitha12" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn alt" href="https://linkedin.com/in/charvitha-kota" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn alt" href="mailto:charvithakota@gmail.com">Email Me</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stat"><span>Fraud/Risk Savings</span><span>$1.2M+ prevented</span></div>
+        <div class="stat"><small>Amazon — SQL-driven investigations, dashboards</small></div>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:14px 0;" />
+        <div class="stat"><span>Reporting Time Saved</span><span>50% faster</span></div>
+        <div class="stat"><small>Power BI + Excel VBA automation</small></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Highlighted Projects</h2>
+      <p class="sub">A sampling of work and case studies. Source code and write‑ups linked where possible.</p>
+      <div class="grid">
+        <article class="card project" style="grid-column: span 6;">
+          <h3>AI‑Powered Sentiment Tracker</h3>
+          <p class="meta">Python (NLTK, VADER), Power BI · Automated ingestion, daily refresh</p>
+          <p>Built an NLP pipeline to classify customer feedback and surface trends. Automated data ingestion and
+             created Power BI reports for CX and product teams.</p>
+          <div class="actions">
+            <a class="btn alt" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn alt" href="#" target="_blank" rel="noopener">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="card project" style="grid-column: span 6;">
+          <h3>Customer Churn Prediction</h3>
+          <p class="meta">Python (pandas, scikit‑learn), Tableau · 82% accuracy</p>
+          <p>Logistic regression model for churn risk; segmented cohorts and visualized drivers in Tableau to guide
+             retention efforts.</p>
+          <div class="actions">
+            <a class="btn alt" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn alt" href="#" target="_blank" rel="noopener">Report</a>
+          </div>
+        </article>
+
+        <article class="card project" style="grid-column: span 12;">
+          <h3>Fraud Risk Analytics — Case Study (Amazon)</h3>
+          <p class="meta">SQL, Tableau/Excel · High‑risk account monitoring, anomaly detection</p>
+          <p>Designed SQL queries joining large datasets to surface risky patterns and reduce false positives. Built
+             dashboards for leadership reviews; contributed to $1.2M+ fraud prevention.</p>
+          <div class="actions">
+            <a class="btn alt" href="#" target="_blank" rel="noopener">Case Study (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="sub">Tech I use to ship dashboards, pipelines, and insights.</p>
+      <div class="card">
+        <div class="chips">
+          <span class="chip">SQL</span>
+          <span class="chip">Python</span>
+          <span class="chip">Excel VBA</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">AWS QuickSight</span>
+          <span class="chip">ETL / Data Modeling</span>
+          <span class="chip">Star / Snowflake Schema</span>
+          <span class="chip">Azure DevOps</span>
+          <span class="chip">Jira</span>
+          <span class="chip">ServiceNow</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Bash</span>
+          <span class="chip">Hypothesis Testing</span>
+          <span class="chip">Regression & Forecasting</span>
+          <span class="chip">Anomaly Detection</span>
+          <span class="chip">Agile / Scrum</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <p class="sub">Selected roles emphasizing analytics outcomes.</p>
+
+      <article class="card role">
+        <div class="row">
+          <div class="where">Amazon — Transaction Risk Analyst / Data Analyst</div>
+          <div class="date">Jul 2020 – Jul 2021</div>
+        </div>
+        <ul class="clean">
+          <li>Analyzed 200+ high‑risk accounts weekly using SQL; contributed to <strong>$1.2M+ fraud prevention</strong>.</li>
+          <li>Built dashboards for fraud metrics (Tableau/Excel), improving leadership visibility by 25%.</li>
+          <li>Cut false positives by 22% via root‑cause analysis with policy and engineering partners.</li>
+          <li>Authored SQL joining multi‑source datasets to surface anomalies across regions.</li>
+        </ul>
+      </article>
+
+      <article class="card role">
+        <div class="row">
+          <div class="where">JIO — Business Analyst / Data Analyst</div>
+          <div class="date">Dec 2021 – Aug 2023</div>
+        </div>
+        <ul class="clean">
+          <li>Built KPI dashboards in Power BI integrated with Azure DevOps; reporting time reduced by 50%.</li>
+          <li>Automated pipelines with Python & Excel VBA, saving 20+ hours/month.</li>
+          <li>Performed EDA/modeling to pinpoint bottlenecks; lead‑to‑delivery improved 35%.</li>
+          <li>Wrote complex SQL for performance analysis, forecasting, and data validation.</li>
+        </ul>
+      </article>
+
+      <article class="card role">
+        <div class="row">
+          <div class="where">Tech Mahindra — Operations / Reporting Analyst</div>
+          <div class="date">Aug 2019 – Jul 2020</div>
+        </div>
+        <ul class="clean">
+          <li>Automated SLA & churn reports (Excel VBA), saving 12+ hours/analyst/month.</li>
+          <li>Replaced static reports with interactive Power BI dashboards for real‑time tracking.</li>
+          <li>ETL workflows to aggregate ServiceNow & DB data; efficiency up 18%.</li>
+        </ul>
+      </article>
+
+      <article class="card role">
+        <div class="row">
+          <div class="where">Saayam (Volunteer) — Project Manager, DevSecOps</div>
+          <div class="date">Jan 2024 – Present</div>
+        </div>
+        <ul class="clean">
+          <li>Built sprint & backlog dashboards from GitHub/Jira; reporting efficiency up 40%.</li>
+          <li>Automated data collection and documented workflows for scale.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <p><strong>Florida State University</strong> — M.S. in Information Technology (Aug 2023 – May 2025)</p>
+        <p class="meta"><em>Coursework:</em> Data Warehousing & BI, Database Management Systems, Data Visualization, Cloud Computing, IT Project Management, Big Data Analytics, Statistical Analysis, Software Engineering</p>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:10px 0;" />
+        <p><strong>Jawaharlal Nehru Technological University</strong> — B.Tech in Information Technology (2015 – 2019)</p>
+        <p class="meta"><em>Coursework:</em> Data Structures & Algorithms, DBMS, Web Technologies, Operating Systems, OOP (Java/Python), Software Engineering, Computer Networks</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Let’s Connect</h2>
+      <div class="card">
+        <p>Email: <a href="mailto:charvithakota@gmail.com">charvithakota@gmail.com</a> · LinkedIn: <a href="https://linkedin.com/in/charvitha-kota" target="_blank" rel="noopener">/in/charvitha-kota</a> · GitHub: <a href="https://github.com/charvitha12" target="_blank" rel="noopener">@charvitha12</a></p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Charvitha Kota · Built with semantic HTML & a sprinkle of CSS.
+    </footer>
+  </main>
+
+  <script>
+    // small UX nicety
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
